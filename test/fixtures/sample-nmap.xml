@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sV -oX -" start="1697040000" version="7.94">
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.168.1.10" addrtype="ipv4" />
+    <hostnames>
+      <hostname name="example-host" type="user" />
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" />
+        <service name="ssh" product="OpenSSH" version="8.2p1" extrainfo="Ubuntu Linux" />
+        <script id="ssh-hostkey" output="RSA 2048 AA:BB">
+          <table key="hostkey">
+            <elem key="fingerprint">SHA256:abcdef123456</elem>
+          </table>
+        </script>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" />
+        <service name="http" product="nginx" version="1.24.0" />
+        <script id="http-vuln-cve2014-0160" output="VULNERABLE: Heartbleed" />
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="closed" reason="reset" />
+      </port>
+    </ports>
+    <hostscript>
+      <script id="ssl-cert" output="Valid certificate" />
+    </hostscript>
+  </host>
+  <runstats>
+    <finished time="1697040010" elapsed="10.50" exit="success" />
+  </runstats>
+</nmaprun>
